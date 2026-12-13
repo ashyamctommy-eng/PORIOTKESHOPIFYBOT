@@ -1,5 +1,6 @@
 aiogram>=3.0.0
 aiohttp
 cachetools
+curl_cffi
 httpx
 requests
