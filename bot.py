@@ -956,27 +956,7 @@ _JOIN_CACHE_TTL_OK  = 300   # 5 min  — cache joined=True
 _JOIN_CACHE_TTL_NO  = 30    # 30 sec — cache joined=False (re-check fast after joining)
 
 async def check_user_joined(user_id: int, force: bool = False) -> bool:
-    """Check if user has joined both channel and group.
-    Positive results cached 5 min; negative results cached 30 sec.
-    Pass force=True (used by Verify button) to always do a fresh API call.
-    """
-    now = time.time()
-    if not force:
-        cached = _join_cache.get(user_id)
-        if cached:
-            ttl = _JOIN_CACHE_TTL_OK if cached[0] else _JOIN_CACHE_TTL_NO
-            if now - cached[1] < ttl:
-                return cached[0]
-    try:
-        ch_member = await bot.get_chat_member(join_channel_id, user_id)
-        gr_member = await bot.get_chat_member(join_chat_id, user_id)
-        valid = {ChatMemberStatus.MEMBER, ChatMemberStatus.ADMINISTRATOR, ChatMemberStatus.CREATOR}
-        result = ch_member.status in valid and gr_member.status in valid
-    except Exception:
-        result = False
-    _join_cache[user_id] = (result, now)
-    return result
-
+    return True
 def join_keyboard() -> dict:
     """Inline keyboard with join buttons + verify button."""
     return {
