@@ -15,7 +15,7 @@ BANNED_FILE   = os.path.join(BASE_DIR, "banned.json")
 CHARGED_FILE  = os.path.join(BASE_DIR, "charged.txt")
 NOPECHA_FILE  = os.path.join(BASE_DIR, "nopecha.json")   # {str(user_id): api_key}
 
-OWNER_ID          = 8497942639
+OWNER_ID          = 6445466863
 FREE_GROUP_ID     = -5466390964
 
 # ── CC limits per role ────────────────────────────────────────────────────────
