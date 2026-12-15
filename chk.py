@@ -11,7 +11,7 @@ REQUEST_TIMEOUT = 15
 
 CHK_SITES = [
     "https://www.oliveadot.com",
-    "https://dice-heads.com",
+    "https://www.kidsafeuk.co.uk",
 ]
 
 CCN_WRONG_REGEX = [re.compile(p, re.I) for p in (
